@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X Conflicto instalada</title>
+<style>
+  body { margin: 0; background: #000; color: #e7e9ea; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 560px; margin: 0 auto; padding: 48px 24px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .lead { color: #c4c9cd; margin: 0 0 28px; }
+  h2 { font-size: 13px; letter-spacing: .05em; text-transform: uppercase; color: #8b98a5; margin: 28px 0 10px; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { display: flex; gap: 12px; align-items: baseline; margin: 10px 0; }
+  .b { flex: none; padding: 1px 10px; border-radius: 999px; border: 1px solid currentColor; font: 600 13px/20px system-ui, sans-serif; white-space: nowrap; }
+  .n { color: #6b7a86; } .d { color: #f59e0b; } .r { color: #fff; background: #dc2626; border-color: #dc2626; }
+  .note { color: #8b98a5; font-size: 14px; }
+  .invite { margin-top: 36px; padding: 22px 22px 18px; border-radius: 16px; background: #16181c; border: 1px solid #2f3336; }
+  .invite h3 { margin: 0 0 6px; font-size: 18px; }
+  .invite p { margin: 0 0 16px; color: #c4c9cd; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .follow { display: inline-block; padding: 9px 20px; border-radius: 999px; background: #e7e9ea; color: #0f1419; font-weight: 700; text-decoration: none; }
+  .follow:hover { background: #fff; }
+  .skip { background: none; border: 0; color: #8b98a5; font: inherit; font-size: 15px; cursor: pointer; padding: 9px 6px; }
+  .skip:hover { color: #e7e9ea; text-decoration: underline; }
+  .optional { margin: 12px 0 0; font-size: 13px; color: #71767b; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ya está lista 👋</h1>
+  <p class="lead">A partir de ahora, cuando navegues por X verás una pequeña etiqueta junto a los tweets que tengan suficiente actividad.</p>
+
+  <h2>Cómo leerla</h2>
+  <ul>
+    <li><span class="b n">Normal</span><span>Las respuestas y citas van en proporción a los apoyos.</span></li>
+    <li><span class="b d">⚠️ Discutido</span><span>Hay más debate de lo habitual en esa cuenta.</span></li>
+    <li><span class="b r">🔥 Polémico</span><span>Recibe muchas más respuestas y citas que apoyos: probablemente la gente está discrepando.</span></li>
+  </ul>
+  <p class="note">Pulsa la etiqueta para ver el porqué. Si aparece ⚑, hay algo más que conviene mirar, como respuestas repetidas o una cuenta recién creada. Todo se calcula en tu navegador con lo que X ya te muestra: no se envía nada a ningún sitio.</p>
+
+  <section class="invite">
+    <h3>Una cosa más, si te apetece</h3>
+    <p>Soy quien hace esta extensión. Si quieres enterarte de las novedades, proponer ideas o avisarme cuando algo no funcione, puedes seguirme en X. Me ayuda a saber que hay gente usándola.</p>
+    <div class="actions">
+      <a class="follow" id="follow" target="_blank" rel="noopener">Seguir a @…</a>
+      <button class="skip" id="skip" type="button">Ahora no, gracias</button>
+    </div>
+    <p class="optional">Es totalmente opcional: la extensión funciona exactamente igual tanto si me sigues como si no.</p>
+  </section>
+</main>
+<script src="config.js"></script>
+<script src="welcome.js"></script>
+</body>
+</html>

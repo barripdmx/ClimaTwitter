@@ -1,0 +1,48 @@
+.xc-badge {
+  align-self: center;
+  margin-left: 6px;
+  padding: 1px 9px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  background: transparent;
+  font: 600 12px/18px system-ui, sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.xc-badge[data-level="normal"] { color: #6b7a86; opacity: 0.55; }
+.xc-badge[data-level="discutido"] { color: #f59e0b; }
+.xc-badge[data-level="ratio"] { color: #fff; background: #dc2626; border-color: #dc2626; }
+
+.xc-pop {
+  position: absolute;
+  z-index: 2147483647;
+  width: 340px;
+  padding: 14px 16px 10px;
+  border-radius: 12px;
+  border-top: 4px solid #6b7a86;
+  background: #16181c;
+  color: #e7e9ea;
+  font: 14px/1.4 system-ui, sans-serif;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+}
+.xc-pop[data-level="discutido"] { border-top-color: #f59e0b; }
+.xc-pop[data-level="ratio"] { border-top-color: #dc2626; }
+.xc-head { font-weight: 800; font-size: 17px; }
+.xc-sum { margin: 4px 0 10px; color: #c4c9cd; }
+.xc-sec { margin-top: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #8b98a5; }
+.xc-pop ul { margin: 4px 0 0; padding-left: 18px; }
+.xc-pop li { margin: 2px 0; }
+.xc-pop ul.xc-alerts { color: #fbbf24; }
+.xc-basis { margin: 10px 0 6px; font-size: 12px; color: #8b98a5; }
+.xc-pop details { border-top: 1px solid #2f3336; padding-top: 6px; font-size: 12px; color: #8b98a5; }
+.xc-pop summary { cursor: pointer; }
+.xc-pop table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+.xc-pop td { padding: 1px 0; }
+.xc-pop td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.xc-pop { max-width: calc(100vw - 16px); box-sizing: border-box; }
+.xc-pop:focus { outline: none; }
+.xc-badge:focus-visible, .xc-vote:focus-visible { outline: 2px solid #1d9bf0; outline-offset: 2px; }
+.xc-label { display: flex; align-items: center; gap: 6px; margin: 2px 0 8px; font-size: 12px; color: #8b98a5; flex-wrap: wrap; }
+.xc-vote { background: transparent; border: 1px solid #2f3336; border-radius: 999px; padding: 0 8px; font-size: 14px; line-height: 22px; cursor: pointer; }
+.xc-vote[aria-pressed="true"] { border-color: #1d9bf0; background: rgba(29, 155, 240, .15); }
+.xc-thanks { color: #00ba7c; }

@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X Conflicto</title>
+<style>
+  body { margin: 0; background: #000; color: #e7e9ea; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 560px; margin: 0 auto; padding: 48px 24px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .lead { color: #c4c9cd; margin: 0 0 28px; }
+  h2 { font-size: 13px; letter-spacing: .05em; text-transform: uppercase; color: #8b98a5; margin: 28px 0 10px; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { display: flex; gap: 12px; align-items: baseline; margin: 10px 0; }
+  .b { flex: none; padding: 1px 10px; border-radius: 999px; border: 1px solid currentColor; font: 600 13px/20px system-ui, sans-serif; white-space: nowrap; }
+  .n { color: #6b7a86; } .d { color: #f59e0b; } .r { color: #fff; background: #dc2626; border-color: #dc2626; }
+  .note { color: #8b98a5; font-size: 14px; }
+  .invite { margin-top: 36px; padding: 22px 22px 18px; border-radius: 16px; background: #16181c; border: 1px solid #2f3336; }
+  .invite h3 { margin: 0 0 6px; font-size: 18px; }
+  .invite p { margin: 0 0 16px; color: #c4c9cd; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .follow { display: inline-block; padding: 9px 20px; border-radius: 999px; background: #e7e9ea; color: #0f1419; font-weight: 700; text-decoration: none; }
+  .follow:hover { background: #fff; }
+  .skip { background: none; border: 0; color: #8b98a5; font: inherit; font-size: 15px; cursor: pointer; padding: 9px 6px; }
+  .skip:hover { color: #e7e9ea; text-decoration: underline; }
+  .langbar { display: flex; justify-content: flex-end; }
+  .langbar select { background: #16181c; color: #e7e9ea; border: 1px solid #2f3336; border-radius: 8px; padding: 4px 8px; font: inherit; font-size: 14px; }
+  .optional { margin: 12px 0 0; font-size: 13px; color: #71767b; }
+</style>
+</head>
+<body>
+<main>
+  <div class="langbar"><select id="lang" aria-label="Idioma / Language"></select></div>
+  <h1 data-i18n="welcome.title"></h1>
+  <p class="lead" data-i18n="welcome.lead"></p>
+
+  <h2 data-i18n="welcome.how"></h2>
+  <ul>
+    <li><span class="b n" data-i18n="level.normal.badge"></span><span data-i18n="welcome.normal"></span></li>
+    <li><span class="b d" id="b-d"></span><span data-i18n="welcome.discutido"></span></li>
+    <li><span class="b r" id="b-r"></span><span data-i18n="welcome.ratio"></span></li>
+  </ul>
+  <p class="note" data-i18n="welcome.note"></p>
+
+  <section class="invite">
+    <h3 data-i18n="welcome.inviteTitle"></h3>
+    <p data-i18n="welcome.inviteText"></p>
+    <div class="actions">
+      <a class="follow" id="follow" target="_blank" rel="noopener"></a>
+      <button class="skip" id="skip" type="button" data-i18n="welcome.skip"></button>
+    </div>
+    <p class="optional" data-i18n="welcome.optional"></p>
+  </section>
+</main>
+<script src="config.js"></script>
+<script src="locales.js"></script>
+<script src="welcome.js"></script>
+</body>
+</html>
