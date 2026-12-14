@@ -17,6 +17,7 @@ Extensión Chrome MV3 para x.com que marca tweets con más debate de lo normal (
   - `locales.js` i18n propio ES/EN (no `chrome.i18n`, para poder cambiar idioma en caliente). `_locales/` solo nombre/descripción.
   - `popup.*`, `welcome.*`, `background.js`, `config.js` (`APP_NAME`, `FOLLOW_HANDLE`).
 - `test/` — `test.js`, `mock.html`, `shots.py`, `shots_welcome.py`. Instalar con `npm i` dentro de `test/`.
+- `ClimaTwitter_firefox/` — copia de `ext/` solo con otro `manifest.json` (background.scripts, gecko id). Tras cambiar `ext/`, recopiar y mantener ese manifest. Probada en Firefox 162 con BiDi y x.com simulado.
 - `audit_v0.3/` — copia que se dio al auditor externo (referencia histórica).
 
 ## Decisiones de diseño (no revertir sin motivo)

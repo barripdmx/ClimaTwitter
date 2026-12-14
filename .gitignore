@@ -1,3 +1,6 @@
 node_modules/
 .codegraph/
 __pycache__/
+*.zip
+*.rar
+ejemplo*.png
