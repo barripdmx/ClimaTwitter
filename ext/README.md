@@ -11,7 +11,7 @@ Extensión de Chrome que señala los tweets que generan más debate de lo normal
 Requiere Chrome 111 o superior.
 
 ## Qué muestra
-- **⚠️ Discutido** / **🔥 Polémico**: una etiqueta en la barra de acciones del tweet. "Normal" está oculto por defecto y se activa desde el popup.
+- **⚠️ Discutido** / **🔥 Polémico**: una etiqueta en la cabecera del tweet, junto al botón ⋯. "Normal" está oculto por defecto y se activa desde el popup.
 - **Pocos datos** (gris): menos de 50 interacciones, todavía no se valora.
 - **⚑**: hay alertas (respuestas limitadas, nota de la comunidad, tweet editado, cuenta nueva, respuestas idénticas de varios autores, muchas respuestas de cuentas nuevas).
 - **Panel**: al pulsar la etiqueta se abre una explicación con 👍/👎 para valorar si la clasificación es correcta. Se cierra con Esc.
