@@ -33,7 +33,7 @@ Extensión Chrome MV3 para x.com que marca tweets con más debate de lo normal (
 3. Nombre: "Clima Twitter" puede rechazarse en la CWS por marca registrada; alternativa descriptiva "Clima para Twitter / Clima for Twitter" (cambiar `config.js` y los dos `messages.json`).
 4. Para publicar: capturas 1280×800, textos de ficha ES/EN, política de privacidad breve, declaración de propósito único.
 5. Revisión del inglés por un nativo. Auditoría externa con Gemini/Agy pendiente.
-6. Riesgo de términos de X: la exportación CSV de tweets ajenos es lo más cercano a scraping; valorar limitar o quitar `text`.
+6. Riesgo de términos de X: hecho, el CSV ya no incluye el texto de los tweets (`content.js`, mensaje `export`; test en `test/test.js`). Las condiciones de X no se han releído.
 7. Mejoras propuestas por el auditor: base por tamaño de cuenta, instantáneas temporales, insignia separada respuestas/citas, duplicados difusos, tono de las respuestas.
 
 ## Comandos

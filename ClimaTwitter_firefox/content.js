@@ -375,7 +375,8 @@
     if (msg?.type === "export") {
       reply([...tweets.values()].map((t) => {
         const a = analyze(t.id);
-        return { ...t, text: t.text.replace(/\s+/g, " "), level: a.c.level, raw: r3(a.c.raw), z: r3(a.c.z), label: labels.get(t.id) ?? "",
+        const { text, ...rest } = t; // el texto de otros usuarios no sale del navegador en el CSV
+        return { ...rest, level: a.c.level, raw: r3(a.c.raw), z: r3(a.c.z), label: labels.get(t.id) ?? "",
           engagementRate: r3(a.m.engagementRate), viewsPerHour: Math.round(a.m.viewsPerHour || 0), duplicateReplies: a.m.duplicateReplies };
       }));
     } else if (msg?.type === "stats") {

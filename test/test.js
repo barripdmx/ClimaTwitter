@@ -175,6 +175,7 @@ setTimeout(() => {
   let exported;
   w.__onMsg({ type: "export" }, null, (r) => (exported = r));
   assert.strictEqual(exported.length, all.length + 1); // + el registro "555", aceptado pero sin autor
+  assert.ok(exported.every((r) => !("text" in r)), "el CSV no debe incluir el texto de los tweets");
   // re-ingesta con contadores nuevos actualiza el badge
   const upd = { ...byId["9002"], replies: 2000, quotes: 400 };
   send({ __xconflict: 1, op: "TweetDetail", tweets: [upd] });
