@@ -16,7 +16,7 @@
 .xc-badge[data-level="ratio"] { background: #dc2626; }
 
 .xc-chips { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 4px; margin: 2px 0; }
-.xc-chip { padding: 0 9px; border-radius: 999px; background: #eff3f4; color: #c81423; font: 600 12px/18px system-ui, sans-serif; white-space: nowrap; }
+.xc-chip { padding: 0 9px; border-radius: 999px; background: #eff3f4; color: #536471; font: 600 12px/18px system-ui, sans-serif; white-space: nowrap; }
 
 .xc-pop {
   position: absolute;
