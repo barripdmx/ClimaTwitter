@@ -21,6 +21,8 @@ Una bandera **⚑** indica que el tweet tiene además algún aviso: respuestas l
 
 Al pulsar la etiqueta se abre un panel con la explicación, los avisos y los números.
 
+Debajo pueden salir dos datos en gris con letra roja: **×N sus seguidores** (vistas de al menos 5 veces sus seguidores, y 5.000 o más) y **N citas** (a partir de 10).
+
 ### Ejemplos reales
 
 **Normal**

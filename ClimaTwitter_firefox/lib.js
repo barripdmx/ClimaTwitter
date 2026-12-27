@@ -18,6 +18,9 @@
     newAccountDays: 90,
     dupMinGroup: 3,           // respuestas iguales de autores distintos para avisar
     dupMinLen: 20,
+    chipMinViews: 5000,       // chip "×N sus seguidores": con pocas vistas no significa nada
+    chipMinReach: 5,          // vistas / seguidores
+    chipMinQuotes: 10,        // chip "N citas"
   };
 
   const interactions = (t) => t.replies + t.retweets + t.quotes + t.likes;
@@ -204,6 +207,15 @@
     return out;
   }
 
+  // Datos sueltos bajo la etiqueta: solo cuando son llamativos.
+  function chips(t, T) {
+    const out = [];
+    const reach = t.followers ? t.views / t.followers : 0;
+    if (t.views >= CFG.chipMinViews && reach >= CFG.chipMinReach) out.push(T.tr("chip.reach", { x: T.num(Math.floor(reach), 0) }));
+    if (t.quotes >= CFG.chipMinQuotes) out.push(T.tr("chip.quotes", { n: T.compact(t.quotes) }));
+    return out;
+  }
+
   function explain(t, c, m, T) {
     const lv = c.level;
     const ref = c.ref;
@@ -238,7 +250,7 @@
     };
   }
 
-  const api = { CFG, sanitize, rawConflict, sampleOf, eligibleForBaseline, baselineStats, classify, extraMetrics, alerts, explain, normText, interactions };
+  const api = { CFG, sanitize, rawConflict, sampleOf, eligibleForBaseline, baselineStats, classify, extraMetrics, alerts, chips, explain, normText, interactions };
   if (typeof module !== "undefined" && module.exports) module.exports = { ...api, ...require("./extract.js") };
   else root.XConflict = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

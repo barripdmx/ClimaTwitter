@@ -4,10 +4,10 @@
   const { collectTweets } = window.XExtract;
   try { delete window.XExtract; } catch (_) {} // no dejar rastro global en la página
   // Solo operaciones de lectura de timelines y tweets; se ignoran mutaciones y el resto.
-  const OPS = new Set(["HomeTimeline", "HomeLatestTimeline", "TweetDetail", "UserTweets", "UserTweetsAndReplies",
+  const OPS = new Set(["HomeTimeline", "HomeLatestTimeline", "TweetDetail", "UserTweets", "UserTweetsAndReplies", "UserOriginalsTimeline",
     "UserMedia", "SearchTimeline", "ListLatestTweetsTimeline", "TweetResultByRestId", "TweetResultsByRestIds",
     "Likes", "Bookmarks", "CommunityTweetsTimeline"]);
-  const RE = /\/i\/api\/graphql\/[^/]+\/(\w+)/;
+  const RE = /(?:\/i\/api|api\.x\.com)\/graphql\/[^/]+\/(\w+)/;
   const opOf = (url) => { const m = String(url).match(RE); return m && OPS.has(m[1]) ? m[1] : null; };
 
   const emit = (op, data) => {

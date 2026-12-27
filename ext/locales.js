@@ -34,6 +34,8 @@
       "alert.duplicates": "{count} respuestas dicen exactamente lo mismo: posible respuesta coordinada.",
       "alert.newShare": "{p} % de las respuestas cargadas vienen de cuentas de menos de {d} días.",
 
+      "chip.reach": "×{x} sus seguidores",
+      "chip.quotes": "{n} citas",
       "ctx.views": "{v} visualizaciones",
       "ctx.perHour": "(unas {v} por hora)",
       "ctx.bookmarks": "Mucha gente lo guarda: suele ser contenido útil o de consulta.",
@@ -126,6 +128,8 @@
       "alert.duplicates": "{count} replies say exactly the same thing: possibly coordinated.",
       "alert.newShare": "{p}% of the loaded replies come from accounts less than {d} days old.",
 
+      "chip.reach": "×{x} their followers",
+      "chip.quotes": "{n} quotes",
       "ctx.views": "{v} views",
       "ctx.perHour": "(about {v} per hour)",
       "ctx.bookmarks": "Lots of people bookmark it: usually useful or reference content.",

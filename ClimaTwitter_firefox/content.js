@@ -189,6 +189,24 @@
     return !!bar;
   }
 
+  // Fila de chips bajo la cabecera, alineada a la derecha con la etiqueta.
+  function renderChips(article, id, t) {
+    let row = article.querySelector(":scope .xc-chips");
+    const list = t ? X.chips(t, T) : [];
+    const key = [id, ...list].join("|");
+    if (row && row.dataset.key === key) return;
+    row?.remove();
+    if (!list.length) return;
+    row = el("div", "xc-chips");
+    row.dataset.key = key;
+    for (const x of list) row.appendChild(el("span", "xc-chip", x));
+    const slot = headerSlot(article);
+    if (slot) {
+      row.style.paddingRight = `${slot.offsetWidth + 8}px`;
+      slot.parentElement.after(row);
+    } else [...article.querySelectorAll('[role="group"]')].pop()?.before(row);
+  }
+
   function renderBadge(article) {
     const id = tweetIdOf(article);
     let badge = article.querySelector(":scope .xc-badge");
@@ -197,8 +215,8 @@
       if (popBadge === badge) closePop();
       badge.remove(); badge = null;
     }
-    if (!id) return;
-    const t = tweets.get(id);
+    const t = id ? tweets.get(id) : null;
+    renderChips(article, id, t);
     if (!t) return;
     // X a veces pinta la cabecera después que el resto: si el badge cayó abajo, subirlo.
     const slot = badge && headerSlot(article);
@@ -364,7 +382,7 @@
 
   const startObserver = () => new MutationObserver((muts) => {
     // Ignorar las mutaciones causadas por los propios badges.
-    if (muts.every((mu) => [...mu.addedNodes, ...mu.removedNodes].every((n) => n.classList?.contains("xc-badge")))) return;
+    if (muts.every((mu) => [...mu.addedNodes, ...mu.removedNodes].every((n) => n.classList?.contains("xc-badge") || n.classList?.contains("xc-chips")))) return;
     queueRender();
   }).observe(document.body, { childList: true, subtree: true });
   if (document.body) startObserver();

@@ -120,6 +120,21 @@ const oneDated = Array.from({ length: 10 }, (_, i) => ({ id: "r" + i, text: "x",
 const shareAlerts = X.alerts(byId["9001"], X.extraMetrics(byId["9001"], oneDated, now), ES);
 assert.deepStrictEqual(shareAlerts, [], "una sola fecha conocida no basta para el aviso de cuentas nuevas");
 
+// --- formato sin sesión (nombres de campos vistos en x.com el 2026-12-27; valores inventados) ---
+const guest = X.extractTweet({ __typename: "Tweet", rest_id: "9200", views: { count: "5000" },
+  counts: { favorite_count: 100, reply_count: 40, retweet_count: 10, quote_count: 7, bookmark_count: 2 },
+  details: { full_text: "hola", created_at_ms: now - 3.6e6 }, legacy: { lang: "es" }, reply_to_results: { rest_id: "9199" },
+  core: { user_results: { result: { rest_id: "5", core: { screen_name: "nueva" }, relationship_counts: { followers: 321 }, verification: { is_blue_verified: true } } } } });
+assert.deepStrictEqual(
+  [guest.likes, guest.replies, guest.retweets, guest.quotes, guest.bookmarks, guest.views, guest.followers, guest.author, guest.authorId, guest.text, guest.inReplyTo, guest.conversationId, guest.verified, Date.parse(guest.createdAt)],
+  [100, 40, 10, 7, 2, 5000, 321, "nueva", "5", "hola", "9199", "9199", true, now - 3.6e6]);
+
+// --- chips bajo la etiqueta ---
+const viral = { views: 30000, followers: 5000, quotes: 12 };
+assert.deepStrictEqual(X.chips(viral, ES), ["×6 sus seguidores", "12 citas"]);
+assert.deepStrictEqual(X.chips({ ...viral, views: 4000, followers: 100, quotes: 9 }, ES), [], "pocas vistas y pocas citas: nada");
+assert.deepStrictEqual(X.chips({ ...viral, followers: null }, EN), ["12 quotes"], "sin seguidores no hay ratio");
+
 // --- content.js en jsdom ---
 const fewId = all.find((t) => t.inReplyTo).id; // 1 me gusta: pocos datos
 const tweetsHtml = ["9001", "9002", "9004", fewId].map((id) =>
@@ -147,6 +162,8 @@ setTimeout(() => {
   console.log("badges:", badges.map((b) => `${b.dataset.id}=${b.textContent}`));
   assert.deepStrictEqual(lv, { 9001: "ratio", 9004: "ratio", [fewId]: "insuficiente" }, "Normal oculto por defecto");
   assert(badges.find((b) => b.dataset.id === "9001").textContent.includes("⚑"), "señala respuestas duplicadas");
+  assert.strictEqual(w.document.querySelector(".head + .xc-chips").textContent, "90 citas", "chips bajo la cabecera");
+  assert.strictEqual(w.document.querySelectorAll(".xc-chips").length, 2); // 9001 y 9004
   assert(w.document.querySelector(".head > .xc-badge + .icons"), "badge en la cabecera, antes de los iconos");
   assert(w.document.querySelector('[role="group"] > .xc-badge[data-id="9004"]'), "sin cabecera reconocible cae a la barra de acciones");
 
